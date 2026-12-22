@@ -609,18 +609,39 @@ function markLearnerPresentOnLogin(account) {
             const learnerName = document.createElement("h3");
             learnerName.textContent = learner.name;
 
-            const statusSelect = document.createElement("select");
-            statusSelect.dataset.learnerId = learner.id;
+           const statusSelect = document.createElement("select");
+statusSelect.dataset.learnerId = learner.id;
 
+statusSelect.classList.add("attendance-status");
+
+statusSelect.addEventListener("change", function () {
+
+    statusSelect.classList.remove("status-present", "status-absent");
+
+    if (statusSelect.value === "Present") {
+        statusSelect.classList.add("status-present");
+    } 
+    else if (statusSelect.value === "Absent") {
+        statusSelect.classList.add("status-absent");
+    }
+
+}); 
             statusSelect.innerHTML = `
                 <option value="">Select Attendance</option>
                 <option value="Present">Present</option>
                 <option value="Absent">Absent</option>
             `;
 
-            if (record) {
-                statusSelect.value = record.status;
-            }
+          if (record) {
+    statusSelect.value = record.status;
+
+    if (record.status === "Present") {
+        statusSelect.classList.add("status-present");
+    } 
+    else if (record.status === "Absent") {
+        statusSelect.classList.add("status-absent");
+    }
+}
 
             statusSelect.addEventListener("change", updateAttendanceSummary);
 

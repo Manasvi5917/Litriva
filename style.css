@@ -2079,3 +2079,22 @@ a {
         transform: translateY(0);
     }
 }
+/* Attendance Status Highlighting */
+
+.status-present {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-absent {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+}
